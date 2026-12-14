@@ -297,6 +297,7 @@
 				repeat.value = '';
 			}
 			setJob( data.job );
+			showPanel();
 			run();
 		}, function ( error ) {
 			createButton.disabled = jobBlocks() || state.uploading;
@@ -318,10 +319,21 @@
 		renderBackups();
 	}
 
+	/**
+	 * Brings into view the panel a click has just opened. It sits at the top of the page, a scroll
+	 * away from the list's Restore buttons on most screens: without this, the click only seemed to
+	 * grey the buttons out.
+	 */
+	function showPanel() {
+		var still = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		panel.scrollIntoView( { behavior: still ? 'auto' : 'smooth', block: 'start' } );
+	}
+
 	async function start( name ) {
 		try {
 			var data = await call( 'start', { name: name } );
 			setJob( data.job );
+			showPanel();
 			run();
 		} catch ( error ) {
 			report( error );

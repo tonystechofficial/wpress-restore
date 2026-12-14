@@ -14,6 +14,8 @@
 
 .wpress-restore #wpr-job {
 	border-left: 4px solid #2271b1;
+	/* Room above the panel when a click brings it into view; WordPress 5.9+ already clears its admin bar. */
+	scroll-margin-top: 16px;
 }
 
 .wpress-restore .wpr-options {
