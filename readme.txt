@@ -1,9 +1,9 @@
 === WPress Restore ===
 Tags: backup, restore, migration, wpress, all-in-one-wp-migration
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ The database, and everything in wp-content: media, plugins, themes, must-use plu
 In wp-content/ai1wm-backups, the folder All-in-One WP Migration uses (or the AI1WM_BACKUPS_PATH constant). A backup contains the whole database: download it, keep a copy elsewhere, and delete it from the server once you no longer need it there.
 
 == Changelog ==
+
+= 1.1.1 =
+* Clicking Restore or Create backup now scrolls the page to the panel it opens. The panel sits at the top of the page, a scroll away from the backups list on most screens, so the click used to look as if it only greyed out the buttons.
 
 = 1.1.0 =
 * Creates backups that this plugin and All-in-One WP Migration both restore, a few seconds at a time: options to leave out media, post revisions, spam comments and the cache folder; gzip or bzip2 compression; encryption with a password.
